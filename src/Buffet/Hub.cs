@@ -35,6 +35,20 @@ public sealed class AppState : INotifyPropertyChanged
     public ImageSource? Icon => IconStore.AppIcon(Info);
     public ImageSource? Screenshot => IconStore.Screenshot(Info);
 
+    // Bound on the app's page
+
+    public string KeysTitle => Info.KeysTitle ?? "Shortcuts";
+
+    /// <summary>The catalogue's news, one entry per version, marked when it's newer than the copy on this PC.</summary>
+    public System.Collections.Generic.IReadOnlyList<NewsGroup> News =>
+        Info.News.GroupBy(n => n.Version).Select(g =>
+        {
+            // Only promised when Buffet has seen a release that includes it.
+            var ahead = UpdateAvailable && System.Version.TryParse(g.Key, out var v) &&
+                        Releases.Normalise(v) > Local.Version! && Releases.Normalise(v) <= Release!.Version;
+            return new NewsGroup(g.Key, ahead ? "In the update" : "", g.Select(n => n.Text).ToList());
+        }).ToList();
+
     /// <summary>The short value at the right of a list row.</summary>
     public string Value =>
         Busy ? "Installing" :
@@ -79,6 +93,12 @@ public sealed class AppState : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
     public void Changed() => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
+}
+
+/// <summary>What changed in one version of an app.</summary>
+public sealed record NewsGroup(string Version, string Note, System.Collections.Generic.IReadOnlyList<string> Items)
+{
+    public bool HasNote => Note.Length > 0;
 }
 
 /// <summary>Keeps the list of apps, checks GitHub, and installs, updates, opens and removes them.</summary>
@@ -269,7 +289,12 @@ public sealed class Hub : IDisposable
         {
             var existing = Apps.FirstOrDefault(a => a.Info.Id == info.Id);
             if (existing is null) Apps.Add(new AppState(info));
-            else if (existing.Info != info) { existing.Info = info; existing.Changed(); }
+            // Compared as JSON: the record's own equality would see the lists inside it as always different.
+            else if (System.Text.Json.JsonSerializer.Serialize(existing.Info) != System.Text.Json.JsonSerializer.Serialize(info))
+            {
+                existing.Info = info;
+                existing.Changed();
+            }
         }
     }
 

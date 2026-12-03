@@ -8,7 +8,29 @@
       "mac": "The Mac's Cmd+Shift+3, 4 and 5, with the thumbnail that waits in the corner and Markup for drawing on it. Toastie uses Ctrl+Shift with the same numbers.",
       "name_story": "A toastie is a cheese toastie, and you say cheese for a photo.",
       "open_args": "--settings",
-      "screenshot": null
+      "screenshot": "docs/readme/editor-light.png",
+      "website": "https://buffet-apps.vercel.app/toastie",
+      "news": [
+        { "version": "0.3.2", "text": "Editing from a thumbnail brings the thumbnail back afterwards, showing your edits." },
+        { "version": "0.3.2", "text": "The editor and Studio open in front of the app you were in, and a dragged thumbnail keeps up with the pointer." },
+        { "version": "0.3.0", "text": "A tray icon redrawn to stay sharp at small sizes." },
+        { "version": "0.2.0", "text": "Other apps can open pictures in Toastie's editor. Brisket's Edit on a picture card uses it." }
+      ],
+      "keys": [
+        { "keys": "Ctrl+Shift+4", "text": "Capture an area, on a frozen screen with a magnifier" },
+        { "keys": "Ctrl+Shift+3", "text": "Capture the whole screen" },
+        { "keys": "Ctrl+Shift+5", "text": "Open the capture bar, with every mode and option" },
+        { "keys": "Ctrl+Shift+6", "text": "Record the screen, and stop" },
+        { "keys": "Ctrl+Shift+2", "text": "Copy text or a QR code from the screen" }
+      ],
+      "features": [
+        { "title": "A thumbnail in the corner", "text": "Drag it into any app, press E to edit it or P to pin it over every window." },
+        { "title": "Markup that stays editable", "text": "Arrows, text, step numbers, blur, a spotlight and a highlighter that finds the line." },
+        { "title": "Hide private details", "text": "Finds email addresses, card numbers and API keys on your PC, and offers to pixelate them." },
+        { "title": "Scrolling and window captures", "text": "Joins a scrolling page into one image, or puts a window on a clean background." },
+        { "title": "Recording and Studio", "text": "MP4 or GIF with sound and camera, then zoom on clicks, cut and export in Studio." },
+        { "title": "Uploads when you ask", "text": "Imgur, Dropbox, S3, Nextcloud, Immich, ShareX uploaders and more. Nothing goes up unless you press it." }
+      ]
     },
     {
       "id": "brisket",
@@ -18,7 +40,30 @@
       "mac": "The clipboard shelves Mac people install: everything you've copied, laid out as cards along the bottom of the screen. Press Ctrl+Shift+V.",
       "name_story": "Brisket is served in slices. The shelf lays out what you've copied the same way, a slice at a time, and the icon is three of them fanned out.",
       "open_args": "--settings",
-      "screenshot": "docs/shelf.png"
+      "screenshot": "docs/shelf.png",
+      "website": "https://buffet-apps.vercel.app/brisket",
+      "news": [
+        { "version": "0.5.0", "text": "The paste stack is a pile of cards: the next paste in front, the rest peeking out underneath." },
+        { "version": "0.5.0", "text": "Drag the stack's cards to change the order, drag its header to move it, or collapse it to just the next card." },
+        { "version": "0.4.0", "text": "Screenshots copied from other apps stay pictures, and Edit (F2) opens them in Toastie when it's installed." },
+        { "version": "0.4.0", "text": "The mouse wheel scrolls an open filter list instead of the cards behind it." }
+      ],
+      "keys": [
+        { "keys": "Ctrl+Shift+V", "text": "Open the shelf" },
+        { "keys": "Enter", "text": "Paste the card back where you were typing" },
+        { "keys": "Shift+Enter", "text": "Paste it as plain text" },
+        { "keys": "Ctrl+1", "text": "Paste one of the first nine cards, up to Ctrl+9" },
+        { "keys": "Ctrl+Alt+C", "text": "Start a paste stack" },
+        { "keys": "F2", "text": "Edit the card: text in Brisket's editor, pictures in Toastie" }
+      ],
+      "features": [
+        { "title": "Every kind of copy", "text": "Text, links, images, files, code and colours, with the app each came from." },
+        { "title": "Search that reads images", "text": "Copied screenshots are read on your PC, so search finds the words in them." },
+        { "title": "Pinboards that sync", "text": "Replies, links and colours you reuse, kept apart and synced through your OneDrive." },
+        { "title": "A paste stack for forms", "text": "Copy several things, and each Ctrl+V pastes the next one in order." },
+        { "title": "An editor with real tools", "text": "Change case, sort lines, format JSON, Base64 and find and replace with regex." },
+        { "title": "Your phone and AI assistants", "text": "Android copies arrive through Phone Link, and a read-only MCP server lets Claude search it." }
+      ]
     },
     {
       "id": "chowder",
@@ -28,7 +73,29 @@
       "mac": "A MacBook's clamshell mode. Close the lid at your desk and keep working on the monitor. Unplug, and the laptop sleeps.",
       "name_story": "Clamshell mode, clam chowder.",
       "open_args": "",
-      "screenshot": "docs/screenshot.png"
+      "screenshot": "docs/screenshot.png",
+      "website": "https://buffet-apps.vercel.app/chowder",
+      "news": [
+        { "version": "0.3.0", "text": "Puts back your own lid setting when it stops, so a lid set to Hibernate or Shut down stays that way." },
+        { "version": "0.3.0", "text": "Follows you when you switch power plan, and works on Modern Standby laptops." },
+        { "version": "0.3.0", "text": "Changing a setting with the lid already shut takes effect straight away." },
+        { "version": "0.3.0", "text": "Hands the lid back to Windows if it ever crashes." }
+      ],
+      "keys_title": "How it decides",
+      "keys": [
+        { "keys": "Lid closed, monitor in", "text": "Keeps running on the monitor" },
+        { "keys": "Last monitor out", "text": "Sleeps after 5 s to 1 min, as you choose" },
+        { "keys": "Lid closed on battery", "text": "Sleeps at the charge level you pick" },
+        { "keys": "Quitting Chowder", "text": "Puts your own lid setting back" }
+      ],
+      "features": [
+        { "title": "Battery guard", "text": "With the lid shut on battery, it warns you, then sleeps at the level you pick." },
+        { "title": "Keep awake", "text": "Stays on for 30 minutes, an hour, two hours or until you stop it." },
+        { "title": "Wake from the dock", "text": "Choose which keyboards and mice can wake the laptop, as on a Mac." },
+        { "title": "A laptop that matches yours", "text": "A 3D laptop in the window opens and closes with your real lid." },
+        { "title": "Docks count", "text": "Any display that isn't the built-in panel counts as external, DisplayLink included." },
+        { "title": "Light on resources", "text": "About 0.05% of one core and 23 MB of memory while it waits in the tray." }
+      ]
     }
   ]
 }

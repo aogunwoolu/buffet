@@ -23,14 +23,14 @@ The cloche on Buffet's icon is the lid that keeps a dish warm until it's served.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/browse-dark.gif">
-  <img src="docs/readme/browse-light.gif" alt="Clicking through the apps in Buffet's window: Toastie, then Brisket with a picture of its shelf, then Chowder with a picture of its window.">
+  <img src="docs/readme/browse-light.gif" alt="Clicking through the apps in Buffet's window: Toastie with its editor, then Brisket with its shelf, then Chowder with its window, each above what's new in it.">
 </picture>
-<sub>Each app's page says what it brings over from the Mac and where its name comes from.</sub>
+<sub>Each app's page shows the app, what's new in its latest versions, what it does, its shortcuts, what it brings over from the Mac and where its name comes from.</sub>
 
 Buffet opens on the list of apps. Click one to read about it, then **Install**. It downloads the newest release from GitHub, puts it in `%LOCALAPPDATA%\Programs\<App>`, adds it to the Start menu and starts it.
 
 - **Open** starts the app, or brings up its window if it's already running.
-- **Release notes** opens the release on GitHub.
+- **Release notes** opens the release on GitHub, and **Website** the app's page on [Buffet's website](https://buffet-apps.vercel.app).
 - **Remove** closes the app and deletes it. Its settings and data stay on the PC, so installing it again picks up where you left off.
 - Apps Buffet installs also appear in **Settings > Apps > Installed apps** and can be uninstalled from there, even after Buffet itself is gone.
 - Already have an app somewhere else? Click **Find App.exe** under the Install button and Buffet updates that copy where it is. Copies that are running or start with Windows are found on their own.
@@ -85,6 +85,7 @@ An app can join if it follows the family's conventions:
 - It holds a mutex named `Local\Name.SingleInstance` while it runs, and a second start brings its window forward.
 - It writes its **Start with Windows** entry to `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` under its own name.
 - It has `docs/icon.png`, and optionally a screenshot named in the catalogue.
+- Its catalogue entry can list `features`, `keys` (shortcuts, or situations in words with `keys_title`) and `news` (what changed, by version), which make up its page in Buffet. Update `news` when a release goes out.
 - It quits cleanly when the event `Local\Name.Quit` is set. Buffet uses it to restart or remove an app, and waits up to 30 s for it. An app that doesn't listen is ended straight away.
 - Optionally, it skips its own update check while `HKCU\Software\Buffet\Updates` has a value named after it that points to an existing file. Buffet writes that value while it's checking for the app.
 

@@ -11,7 +11,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyTitle>Buffet</AssemblyTitle>
     <Product>Buffet</Product>
-    <Version>0.1.1</Version>
+    <Version>0.2.0</Version>
     <!-- WPF's Fluent (Windows 11) theme is still flagged as experimental. -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
   </PropertyGroup>

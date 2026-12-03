@@ -31,6 +31,21 @@ public sealed record AppInfo
     /// <summary>Path of a screenshot inside the app's repository, or null.</summary>
     [JsonPropertyName("screenshot")] public string? Screenshot { get; init; }
 
+    /// <summary>The app's page on Buffet's website, or null.</summary>
+    [JsonPropertyName("website")] public string? Website { get; init; }
+
+    /// <summary>What the app does, a few lines each.</summary>
+    [JsonPropertyName("features")] public IReadOnlyList<Feature> Features { get; init; } = [];
+
+    /// <summary>The app's main shortcuts, or for an app without any, how it behaves.</summary>
+    [JsonPropertyName("keys")] public IReadOnlyList<Shortcut> Keys { get; init; } = [];
+
+    /// <summary>Heading over <see cref="Keys"/>. "Shortcuts" when the catalogue doesn't say.</summary>
+    [JsonPropertyName("keys_title")] public string? KeysTitle { get; init; }
+
+    /// <summary>What changed in recent versions, newest first.</summary>
+    [JsonPropertyName("news")] public IReadOnlyList<NewsItem> News { get; init; } = [];
+
     public string ReleasesPage => $"https://github.com/{Repo}/releases";
     public string Homepage => $"https://github.com/{Repo}";
 
@@ -40,6 +55,29 @@ public sealed record AppInfo
 
     public bool IsValid =>
         Id.Length > 0 && Name.Length > 0 && Name.All(char.IsLetterOrDigit) && Repo.Count(c => c == '/') == 1;
+}
+
+public sealed record Feature
+{
+    [JsonPropertyName("title")] public string Title { get; init; } = "";
+    [JsonPropertyName("text")] public string Text { get; init; } = "";
+}
+
+public sealed record Shortcut
+{
+    /// <summary>Keys joined with "+", such as "Ctrl+Shift+4", or a few words when it isn't a key.</summary>
+    [JsonPropertyName("keys")] public string Keys { get; init; } = "";
+    [JsonPropertyName("text")] public string Text { get; init; } = "";
+
+    /// <summary>True when <see cref="Keys"/> names keys to draw as keycaps, rather than a situation in words.</summary>
+    public bool IsKeys => !Keys.Contains(' ');
+    public string[] Parts => IsKeys ? Keys.Split('+') : [];
+}
+
+public sealed record NewsItem
+{
+    [JsonPropertyName("version")] public string Version { get; init; } = "";
+    [JsonPropertyName("text")] public string Text { get; init; } = "";
 }
 
 public static class Catalogue
@@ -57,7 +95,10 @@ public static class Catalogue
     {
         try
         {
-            if (File.Exists(CachePath) && Parse(File.ReadAllText(CachePath)) is { Count: > 0 } cached) return cached;
+            // A copy fetched before this Buffet was installed is older than the one built in, so it doesn't win.
+            var builtAt = Environment.ProcessPath is { } exe ? File.GetLastWriteTimeUtc(exe) : DateTime.MinValue;
+            if (File.Exists(CachePath) && File.GetLastWriteTimeUtc(CachePath) > builtAt &&
+                Parse(File.ReadAllText(CachePath)) is { Count: > 0 } cached) return cached;
         }
         catch
         {

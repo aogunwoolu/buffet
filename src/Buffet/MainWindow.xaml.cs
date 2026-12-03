@@ -32,6 +32,11 @@ public partial class MainWindow : Window
         // Development aid: BUFFET_PREVIEW_APP=<id> opens the window on that app.
         if (_app.Hub.Apps.FirstOrDefault(a => a.Info.Id == Environment.GetEnvironmentVariable("BUFFET_PREVIEW_APP")) is { } preview)
             AppList.SelectedItem = preview;
+        // BUFFET_PREVIEW_HEIGHT=<px> opens the window that tall, to see a whole app page at once.
+        if (double.TryParse(Environment.GetEnvironmentVariable("BUFFET_PREVIEW_HEIGHT"), out var tall)) Height = tall;
+        // BUFFET_PREVIEW_SCROLL=<px> scrolls the app page down that far once it's shown.
+        if (double.TryParse(Environment.GetEnvironmentVariable("BUFFET_PREVIEW_SCROLL"), out var down))
+            ContentRendered += (_, _) => DetailScroll.ScrollToVerticalOffset(down);
 #endif
 
         _app.Hub.Changed += Refresh;
@@ -72,6 +77,7 @@ public partial class MainWindow : Window
         DetailPane.DataContext = _shown;
         ConfirmPanel.Visibility = Visibility.Collapsed;
         Actions.Visibility = Visibility.Visible;
+        DetailScroll.ScrollToTop();
         RefreshDetail();
     }
 
@@ -117,6 +123,10 @@ public partial class MainWindow : Window
         FindLinkText.Text = $"Find {a.Info.ExeName}";
 
         ShotFrame.Visibility = a.Screenshot is null ? Visibility.Collapsed : Visibility.Visible;
+        WebsiteButton.Visibility = a.Info.Website is null ? Visibility.Collapsed : Visibility.Visible;
+        NewsSection.Visibility = a.Info.News.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        FeaturesSection.Visibility = a.Info.Features.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        KeysSection.Visibility = a.Info.Keys.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private static void SetText(TextBlock block, string text)
@@ -142,6 +152,13 @@ public partial class MainWindow : Window
     private void Notes_Click(object sender, RoutedEventArgs e)
     {
         if (_shown?.Release is { } r) _app.OpenUrl(r.Page);
+    }
+
+    private void Website_Click(object sender, RoutedEventArgs e)
+    {
+        // The catalogue comes from GitHub, so only ever hand the shell a web address.
+        if (_shown?.Info.Website is { } url && Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps)
+            _app.OpenUrl(uri.AbsoluteUri);
     }
 
     private void Folder_Click(object sender, RoutedEventArgs e)
