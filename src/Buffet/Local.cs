@@ -106,7 +106,8 @@ public static class Local
 
     /// <summary>
     /// Asks an app to quit, and ends it if it doesn't. Apps that listen for Local\Name.Quit get to
-    /// tidy up first (Chowder hands the lid back to Windows); older builds are ended after a few seconds.
+    /// tidy up first (Chowder hands the lid back to Windows, Toastie saves a recording in progress), so they get
+    /// up to 30 s. Builds from before the Quit event are ended straight away.
     /// </summary>
     public static async Task QuitAsync(AppInfo app)
     {
@@ -116,7 +117,7 @@ public static class Local
             if (EventWaitHandle.TryOpenExisting($@"Local\{app.Name}.Quit", out var quit))
             {
                 using (quit) quit.Set();
-                for (var i = 0; i < 50 && IsRunning(app); i++) await Task.Delay(100);
+                for (var i = 0; i < 300 && IsRunning(app); i++) await Task.Delay(100);
                 if (!IsRunning(app)) return;
             }
         }

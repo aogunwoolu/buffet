@@ -1,0 +1,35 @@
+<Window x:Class="Buffet.UninstallWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Remove Buffet"
+        Width="480" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Paper}">
+
+    <StackPanel Margin="24,18,24,22">
+        <TextBlock Text="Remove Buffet?" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" />
+        <TextBlock x:Name="Detail" Margin="0,6,0,0" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource Ink2}" />
+
+        <Border x:Name="AppsGroup" Style="{StaticResource Group}" Margin="0,18,0,0">
+            <Grid Style="{StaticResource Row}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Style="{StaticResource RowTitle}" Text="Remove the apps too" />
+                    <TextBlock x:Name="AppsHint" Style="{StaticResource RowHint}" />
+                </StackPanel>
+                <CheckBox x:Name="AppsSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                          AutomationProperties.Name="Remove the apps too" />
+            </Grid>
+        </Border>
+
+        <TextBlock x:Name="Status" Margin="0,14,0,0" FontSize="13" Foreground="{DynamicResource Ink2}" TextWrapping="Wrap" Visibility="Collapsed" />
+
+        <StackPanel Margin="0,22,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="KeepButton" Style="{StaticResource Quiet}" Margin="0,0,8,0" Content="Keep Buffet" Click="Keep_Click" IsCancel="True" />
+            <Button x:Name="RemoveButton" Style="{StaticResource Solid}" Content="Remove Buffet" Click="Remove_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

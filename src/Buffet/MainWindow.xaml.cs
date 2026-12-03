@@ -223,6 +223,12 @@ public partial class MainWindow : Window
             Process.Start(new ProcessStartInfo(Log.FilePath) { UseShellExecute = true });
     }
 
+    /// <summary>The same window Windows opens from Installed apps, in its own process so it can remove this one.</summary>
+    private void RemoveBuffet_Click(object sender, RoutedEventArgs e)
+    {
+        if (Environment.ProcessPath is { } exe) Local.Launch(exe, "--uninstall");
+    }
+
     /// <summary>Rounds the screenshot's corners to match its frame. Border doesn't clip what's inside it.</summary>
     private void Shot_SizeChanged(object sender, SizeChangedEventArgs e) =>
         Shot.Clip = new RectangleGeometry(new Rect(e.NewSize), 7, 7);

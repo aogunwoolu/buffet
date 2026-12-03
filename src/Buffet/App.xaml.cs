@@ -33,6 +33,18 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        if (e.Args.Contains("--uninstall"))
+        {
+            // Runs beside the copy in the tray, which it asks to quit if you go ahead.
+            Palette.Apply(Resources);
+            Settings = Settings.Load();
+            Hub = new Hub(Settings);
+            var window = new UninstallWindow(Hub);
+            window.Closed += (_, _) => Shutdown();
+            window.Show();
+            return;
+        }
+
         _instanceMutex = new Mutex(true, InstanceMutexName, out _ownsMutex);
         if (!_ownsMutex && e.Args.Contains("--handover"))
         {
@@ -57,6 +69,7 @@ public partial class App : Application
 
         Settings = Settings.Load();
         ApplyStartup();
+        Registration.RegisterSelf();
         if (Environment.ProcessPath is { } exe) Installer.CleanUp(Path.GetDirectoryName(exe)!, Path.GetFileName(exe));
 
         Hub = new Hub(Settings);
@@ -147,6 +160,7 @@ public partial class App : Application
         Settings.Save();
         ApplyStartup();
         Hub.RefreshLocal();
+        Hub.SyncRegistration();
     }
 
     private void ApplyStartup()

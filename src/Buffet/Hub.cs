@@ -116,6 +116,23 @@ public sealed class Hub : IDisposable
         foreach (var app in Catalogue.Load()) Apps.Add(new AppState(app));
         LoadReleases();
         RefreshLocal();
+        SyncRegistration();
+    }
+
+    /// <summary>
+    /// Keeps Installed apps and the apps' "Buffet keeps me updated" marker in step with what's on the PC.
+    /// Only copies Buffet installed or was pointed at get an Installed apps entry.
+    /// </summary>
+    public void SyncRegistration()
+    {
+        foreach (var app in Apps)
+        {
+            var managed = app.Local.Path is { } path && _settings.Paths.TryGetValue(app.Info.Id, out var mine) &&
+                string.Equals(Path.GetFullPath(path), Path.GetFullPath(mine), StringComparison.OrdinalIgnoreCase);
+            if (managed) Registration.RegisterApp(app.Info, app.Local.Path!, app.Local.Version);
+            else Registration.UnregisterApp(app.Info);
+            Registration.SetKeepsUpdated(app.Info, _settings.CheckForUpdates && app.Installed);
+        }
     }
 
     // What the last check found, kept on disk so a restart doesn't forget it until tomorrow's check.
@@ -185,7 +202,11 @@ public sealed class Hub : IDisposable
             : LocalState.None;
         if (self != Self.Local) { Self.Local = self; Self.Changed(); any = true; }
 
-        if (any) Changed?.Invoke();
+        if (any)
+        {
+            SyncRegistration();
+            Changed?.Invoke();
+        }
     }
 
     /// <summary>Fetches the catalogue and the latest release of every app, then installs updates if that's switched on.</summary>

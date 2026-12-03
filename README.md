@@ -25,6 +25,7 @@ Buffet opens on the list of apps. Click one to read about it, then **Install**. 
 - **Open** starts the app, or brings up its window if it's already running.
 - **Release notes** opens the release on GitHub.
 - **Remove** closes the app and deletes it. Its settings and data stay on the PC, so installing it again picks up where you left off.
+- Apps Buffet installs also appear in **Settings > Apps > Installed apps**, and can be uninstalled from there. That works even after Buffet itself is gone.
 - Already have an app somewhere else? Click **Find App.exe** under the Install button and Buffet will update that copy where it is. Copies that are running or set to start with Windows are found on their own.
 
 Buffet lives in the tray. Click the cloche for a menu with each app, its state and **Check for updates**. A dot on the cloche means updates are waiting.
@@ -42,6 +43,8 @@ Buffet uses the small builds when the [.NET 10 Desktop Runtime](https://dotnet.m
 
 Buffet updates itself the same way, and restarts into the new version when its window isn't open.
 
+While Buffet is checking, the apps don't: Toastie and Chowder skip their own update check and note, so you only hear about an update once. If Buffet is removed or **Check for updates** is turned off, they go back to checking for themselves.
+
 ## Install
 
 Download the latest build from [Releases](https://github.com/aogunwoolu/buffet/releases):
@@ -49,7 +52,9 @@ Download the latest build from [Releases](https://github.com/aogunwoolu/buffet/r
 - `Buffet-x.y.z.exe` is small and needs the .NET 10 Desktop Runtime.
 - `Buffet-x.y.z-standalone.zip` is larger and runs without installing anything else.
 
-Run it from wherever it downloaded to. On the first run it copies itself to `%LOCALAPPDATA%\Programs\Buffet`, adds itself to the Start menu and starts from there, so you can delete the download.
+Run it from wherever it downloaded to. On the first run it copies itself to `%LOCALAPPDATA%\Programs\Buffet`, adds itself to the Start menu and to Installed apps, and starts from there, so you can delete the download.
+
+To remove Buffet, uninstall it from **Installed apps** or click **Remove Buffet** at the bottom of its window. It asks whether the apps should go too; by default they stay and keep working.
 
 The only network traffic is to GitHub: the release list for each app, the catalogue, and the downloads you ask for. **Check for updates** turns the daily check off.
 
@@ -63,7 +68,8 @@ An app can join if it follows the family's conventions:
 - It holds a mutex named `Local\Name.SingleInstance` while it runs, and a second start brings its window forward.
 - It writes its **Start with Windows** entry to `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` under its own name.
 - It has `docs/icon.png`, and optionally a screenshot named in the catalogue.
-- Optionally, it quits cleanly when the event `Local\Name.Quit` is set. Buffet uses it to restart or remove an app; without it, the app is ended after 5 s.
+- It quits cleanly when the event `Local\Name.Quit` is set. Buffet uses it to restart or remove an app, and waits up to 30 s for it. An app that doesn't listen is ended straight away.
+- Optionally, it skips its own update check while `HKCU\Software\Buffet\Updates` has a value named after it that points to an existing file. Buffet writes that value while it's checking for the app.
 
 ## Releasing
 
@@ -87,13 +93,12 @@ dotnet publish src/Buffet -c Release -r win-x64 --self-contained false -p:Publis
 
 The icons are drawn by `tools/make-icons.ps1`. `tools/shot.ps1` starts a Debug build and saves a picture of its window.
 
-Debug builds don't move themselves to `Programs` or touch the Run key, and they read a few environment variables for checking the UI: `BUFFET_PREVIEW_THEME` (`light` or `dark`), `BUFFET_PREVIEW_APP` (an app id, such as `chowder`) and `BUFFET_PREVIEW_FLYOUT=1` (opens the tray menu on launch).
+Debug builds don't move themselves to `Programs` or touch the Run key or Installed apps (set `BUFFET_REGISTER=1` to let them write Installed apps entries), and they read a few environment variables for checking the UI: `BUFFET_PREVIEW_THEME` (`light` or `dark`), `BUFFET_PREVIEW_APP` (an app id, such as `chowder`) and `BUFFET_PREVIEW_FLYOUT=1` (opens the tray menu on launch).
 
 ## Known limits
 
-- Removing Buffet itself is manual for now: quit it from the tray and delete `%LOCALAPPDATA%\Programs\Buffet` and its Start menu shortcut. The apps keep working without it.
-- The apps don't appear in Windows' **Installed apps** list. Remove them from Buffet.
-- Each app still checks GitHub for its own updates and shows its own note, alongside Buffet.
+- An app found running or starting with Windows, rather than installed by Buffet or pointed at with **Find**, is kept up to date but isn't added to Installed apps.
+- Settings stay in `%APPDATA%\Buffet` after Buffet is removed, like the apps' own settings.
 
 ## Licence
 

@@ -151,6 +151,8 @@
                     <Hyperlink x:Name="SelfLink" Click="SelfLink_Click" Foreground="{DynamicResource Ink}"><Run x:Name="SelfLinkText" /></Hyperlink>
                     <Run Text="  " />
                     <Hyperlink Click="OpenLog_Click" Foreground="{DynamicResource Ink2}">Open log</Hyperlink>
+                    <Run Text="  " />
+                    <Hyperlink Click="RemoveBuffet_Click" Foreground="{DynamicResource Ink2}">Remove Buffet</Hyperlink>
                 </TextBlock>
             </StackPanel>
         </ScrollViewer>
