@@ -26,6 +26,8 @@ jobs:
           # Standalone build: larger, runs without installing anything. Compressed, which costs a moment at start-up but more than halves the download.
           dotnet publish src/Buffet -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$version -o out/standalone
           Copy-Item out/small/Buffet.exe "Buffet-$version.exe"
+          # The same file under a name that never changes, so the website can link to releases/latest/download/Buffet.exe.
+          Copy-Item out/small/Buffet.exe "Buffet.exe"
           Compress-Archive out/standalone/Buffet.exe "Buffet-$version-standalone.zip"
 
       - name: Create release
@@ -34,5 +36,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $version = '${{ github.ref_name }}'.TrimStart('v')
-          gh release create '${{ github.ref_name }}' "Buffet-$version.exe" "Buffet-$version-standalone.zip" `
+          gh release create '${{ github.ref_name }}' "Buffet-$version.exe" "Buffet-$version-standalone.zip" "Buffet.exe" `
             --title "Buffet $version" --generate-notes
