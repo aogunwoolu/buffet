@@ -153,7 +153,9 @@ public partial class App : Application
         timer.Tick += async (_, _) =>
         {
             timer.Interval = TimeSpan.FromHours(6);
-            if (!Settings.CheckForUpdates || (Hub.KnowsReleases && DateTime.Now - Settings.LastCheck < TimeSpan.FromHours(20))) return;
+            // Once a day, or at every 6-hour tick while an app has no release yet, so a new app shows up the day it ships.
+            var waiting = Hub.Apps.Any(a => a.Lookup == LookupResult.NoReleases);
+            if (!Settings.CheckForUpdates || (Hub.KnowsReleases && !waiting && DateTime.Now - Settings.LastCheck < TimeSpan.FromHours(20))) return;
             await Hub.CheckAsync(automatic: true);
             // Buffet updated itself: restart into the new version while nobody's looking at it.
             if (Hub.Self.Local.NeedsRestart && _window is null && _flyout is null) RestartSelf();
