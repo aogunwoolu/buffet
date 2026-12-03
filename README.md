@@ -5,7 +5,7 @@
 
 Buffet installs and updates a set of small Windows apps, each one bringing over something a Mac does well. Pick the ones you want and Buffet keeps them up to date from the tray. Each app is named after a dish, and a buffet is where they're all laid out so you can take what you like.
 
-**[Download for Windows](https://github.com/aogunwoolu/buffet/releases/latest)** &emsp; [The apps](#the-apps) &emsp; [Using it](#using-it) &emsp; [Updates](#updates) &emsp; [Adding an app](#adding-an-app)
+**[Download for Windows](https://github.com/aogunwoolu/buffet/releases/latest)** &emsp; [Website](https://buffet-apps.vercel.app) &emsp; [The apps](#the-apps) &emsp; [Using it](#using-it) &emsp; [Updates](#updates) &emsp; [Adding an app](#adding-an-app)
 
 <br>
 
