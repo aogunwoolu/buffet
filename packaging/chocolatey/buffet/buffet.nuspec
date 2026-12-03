@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>buffet</id>
+    <version>0.1.1</version>
+    <title>Buffet</title>
+    <authors>Abi Ogunwoolu</authors>
+    <owners>Abi Ogunwoolu</owners>
+    <projectUrl>https://buffet-apps.vercel.app/</projectUrl>
+    <projectSourceUrl>https://github.com/aogunwoolu/buffet</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/aogunwoolu/buffet/issues</bugTrackerUrl>
+    <licenseUrl>https://github.com/aogunwoolu/buffet/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <iconUrl>https://raw.githubusercontent.com/aogunwoolu/buffet/main/docs/icon.png</iconUrl>
+    <releaseNotes>https://github.com/aogunwoolu/buffet/releases/tag/v0.1.1</releaseNotes>
+    <tags>windows app-installer updater tray mac utilities</tags>
+    <summary>Installs and updates small Windows apps that bring over what a Mac does well.</summary>
+    <description>Buffet installs Toastie, Brisket and Chowder from one small download and keeps them up to date from the tray. Each app brings over something a Mac does well: screenshots with Ctrl+Shift+4, a clipboard history shelf and clamshell mode for laptops.</description>
+  </metadata>
+  <files><file src="tools\**" target="tools" /></files>
+</package>

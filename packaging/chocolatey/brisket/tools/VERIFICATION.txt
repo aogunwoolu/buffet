@@ -1,0 +1,4 @@
+VERIFICATION
+The package downloads Brisket-0.3.0-standalone.zip from the project's own GitHub release:
+https://github.com/aogunwoolu/brisket/releases/download/v0.3.0/Brisket-0.3.0-standalone.zip
+SHA-256: 5ab1246654495bb59bf801bb615e29f07c5d1789260f39b7f2131a12ab38b6d5 (published by GitHub with the release)

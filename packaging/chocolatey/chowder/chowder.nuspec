@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>chowder</id>
+    <version>0.2.0</version>
+    <title>Chowder</title>
+    <authors>Abi Ogunwoolu</authors>
+    <owners>Abi Ogunwoolu</owners>
+    <projectUrl>https://buffet-apps.vercel.app/chowder</projectUrl>
+    <projectSourceUrl>https://github.com/aogunwoolu/chowder</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/aogunwoolu/chowder/issues</bugTrackerUrl>
+    <licenseUrl>https://github.com/aogunwoolu/chowder/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <iconUrl>https://raw.githubusercontent.com/aogunwoolu/chowder/main/docs/icon.png</iconUrl>
+    <releaseNotes>https://github.com/aogunwoolu/chowder/releases/tag/v0.2.0</releaseNotes>
+    <tags>windows laptop clamshell external-monitor power lid</tags>
+    <summary>Clamshell mode for Windows laptops: keep working on a monitor with the lid closed.</summary>
+    <description>Chowder keeps a laptop running with the lid closed while an external monitor is connected, and sleeps it a few seconds after the last monitor is unplugged, the way a MacBook does. It has a battery guard, keep awake, and lets the keyboard on your dock wake the laptop.</description>
+  </metadata>
+  <files><file src="tools\**" target="tools" /></files>
+</package>

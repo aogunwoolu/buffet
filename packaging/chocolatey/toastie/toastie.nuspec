@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>toastie</id>
+    <version>0.1.0</version>
+    <title>Toastie</title>
+    <authors>Abi Ogunwoolu</authors>
+    <owners>Abi Ogunwoolu</owners>
+    <projectUrl>https://buffet-apps.vercel.app/toastie</projectUrl>
+    <projectSourceUrl>https://github.com/aogunwoolu/toastie</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/aogunwoolu/toastie/issues</bugTrackerUrl>
+    <licenseUrl>https://github.com/aogunwoolu/toastie/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <iconUrl>https://raw.githubusercontent.com/aogunwoolu/toastie/main/docs/icon.png</iconUrl>
+    <releaseNotes>https://github.com/aogunwoolu/toastie/releases/tag/v0.1.0</releaseNotes>
+    <tags>windows screenshot screen-recorder annotation ocr gif</tags>
+    <summary>Mac-style screenshots and screen recording: Ctrl+Shift+3, 4 and 5, markup, and MP4 or GIF recording.</summary>
+    <description>Toastie captures an area, a window, the whole screen or a scrolling page, puts the result on the clipboard and leaves a thumbnail in the corner. It has an editor with arrows, text, blur and step numbers, pins, text recognition, and screen recording to MP4 or GIF with an editor afterwards.</description>
+  </metadata>
+  <files><file src="tools\**" target="tools" /></files>
+</package>

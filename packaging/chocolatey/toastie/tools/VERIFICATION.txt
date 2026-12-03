@@ -1,0 +1,4 @@
+VERIFICATION
+The package downloads Toastie-0.1.0-standalone.zip from the project's own GitHub release:
+https://github.com/aogunwoolu/toastie/releases/download/v0.1.0/Toastie-0.1.0-standalone.zip
+SHA-256: 91cb63590ede8b54194555370319f03ee55a8ddf3f5844aa766a500b73671c3e (published by GitHub with the release)

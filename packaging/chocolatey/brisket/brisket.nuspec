@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>brisket</id>
+    <version>0.3.0</version>
+    <title>Brisket</title>
+    <authors>Abi Ogunwoolu</authors>
+    <owners>Abi Ogunwoolu</owners>
+    <projectUrl>https://buffet-apps.vercel.app/brisket</projectUrl>
+    <projectSourceUrl>https://github.com/aogunwoolu/brisket</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/aogunwoolu/brisket/issues</bugTrackerUrl>
+    <licenseUrl>https://github.com/aogunwoolu/brisket/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <iconUrl>https://raw.githubusercontent.com/aogunwoolu/brisket/main/docs/icon.png</iconUrl>
+    <releaseNotes>https://github.com/aogunwoolu/brisket/releases/tag/v0.3.0</releaseNotes>
+    <tags>windows clipboard clipboard-manager clipboard-history productivity</tags>
+    <summary>Clipboard history on a shelf: Ctrl+Shift+V opens everything you copied, searchable.</summary>
+    <description>Brisket keeps everything you copy (text, links, images, files, code and colours) and lays it out as a shelf of cards along the bottom of the screen. Search it, paste in two keystrokes, keep pinboards that sync through OneDrive, and paste several things in order with a paste stack.</description>
+  </metadata>
+  <files><file src="tools\**" target="tools" /></files>
+</package>

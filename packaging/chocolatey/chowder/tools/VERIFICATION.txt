@@ -1,0 +1,4 @@
+VERIFICATION
+The package downloads Chowder-0.2.0-standalone.zip from the project's own GitHub release:
+https://github.com/aogunwoolu/chowder/releases/download/v0.2.0/Chowder-0.2.0-standalone.zip
+SHA-256: beafcb89f8ff62081f86e238ff37c6fe2066c504f231b17b57e1a1c4a77d195b (published by GitHub with the release)

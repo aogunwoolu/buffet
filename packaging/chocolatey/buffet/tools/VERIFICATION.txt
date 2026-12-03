@@ -1,0 +1,4 @@
+VERIFICATION
+The package downloads Buffet-0.1.1-standalone.zip from the project's own GitHub release:
+https://github.com/aogunwoolu/buffet/releases/download/v0.1.1/Buffet-0.1.1-standalone.zip
+SHA-256: 0c95858d2eb46888e0583ca50c133068151b9881e8174a480018bd31966da78d (published by GitHub with the release)
