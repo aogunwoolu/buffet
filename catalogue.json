@@ -1,0 +1,34 @@
+{
+  "apps": [
+    {
+      "id": "toastie",
+      "name": "Toastie",
+      "repo": "aogunwoolu/toastie",
+      "summary": "Screenshots and screen recording",
+      "mac": "The Mac's Cmd+Shift+3, 4 and 5, with the thumbnail that waits in the corner and Markup for drawing on it. Toastie uses Ctrl+Shift with the same numbers.",
+      "name_story": "A toastie is a cheese toastie, and you say cheese for a photo.",
+      "open_args": "--settings",
+      "screenshot": null
+    },
+    {
+      "id": "brisket",
+      "name": "Brisket",
+      "repo": "aogunwoolu/brisket",
+      "summary": "Clipboard history on a shelf",
+      "mac": "The clipboard shelves Mac people install: everything you've copied, laid out as cards along the bottom of the screen. Press Ctrl+Shift+V.",
+      "name_story": "Brisket is served in slices. The shelf lays out what you've copied the same way, a slice at a time, and the icon is three of them fanned out.",
+      "open_args": "--settings",
+      "screenshot": "docs/shelf.png"
+    },
+    {
+      "id": "chowder",
+      "name": "Chowder",
+      "repo": "aogunwoolu/chowder",
+      "summary": "Clamshell mode for laptops",
+      "mac": "A MacBook's clamshell mode. Close the lid at your desk and keep working on the monitor. Unplug, and the laptop sleeps.",
+      "name_story": "Clamshell mode, clam chowder.",
+      "open_args": "",
+      "screenshot": "docs/screenshot.png"
+    }
+  ]
+}
