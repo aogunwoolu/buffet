@@ -121,6 +121,8 @@ public static class Registration
 
     public static void RegisterSelf()
     {
+        // winget and Chocolatey add their own Installed apps entry; a second one would uninstall behind their back.
+        if (Environment.ProcessPath is { } self && PackageManaged.Is(self)) return;
         if (!Enabled || Environment.ProcessPath is not { } exe) return;
         try
         {

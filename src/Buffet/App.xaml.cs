@@ -123,6 +123,8 @@ public partial class App : Application
     private bool MoveIntoPlace(string[] args)
     {
         if (Environment.ProcessPath is not { } exe) return false;
+        // A copy that winget, Scoop or Chocolatey put in place stays where it is: the package manager owns it.
+        if (PackageManaged.Is(exe)) return false;
         var target = Path.Combine(Settings.ProgramsFolder, "Buffet", "Buffet.exe");
         if (string.Equals(Path.GetFullPath(exe), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase)) return false;
         try
