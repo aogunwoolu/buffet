@@ -51,6 +51,32 @@ public static class Palette
         resources["CanvasFade"] = Fade(dark ? "#000000" : "#FAFAFA");
     }
 
+    /// <summary>
+    /// Gives a window's title bar the same light or dark as the palette. Windows otherwise follows its own
+    /// setting, which can leave a dark title bar on a light window.
+    /// </summary>
+    public static void MatchTitleBar(Window window)
+    {
+        void Set()
+        {
+            var hwnd = new System.Windows.Interop.WindowInteropHelper(window).Handle;
+            var dark = IsDark() ? 1 : 0;
+            DwmSetWindowAttribute(hwnd, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, ref dark, sizeof(int));
+            // Redraw the frame now rather than at the next activation.
+            SetWindowPos(hwnd, System.IntPtr.Zero, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0004 | 0x0010 | 0x0020);
+        }
+        window.ThemeMode = IsDark() ? ThemeMode.Dark : ThemeMode.Light;
+        // WPF's own theme sets the title bar from the Windows setting when the window is created, so this runs after it.
+        window.SourceInitialized += (_, _) => Set();
+        window.ContentRendered += (_, _) => Set();
+    }
+
+    [System.Runtime.InteropServices.DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(System.IntPtr hwnd, int attribute, ref int value, int size);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool SetWindowPos(System.IntPtr hwnd, System.IntPtr after, int x, int y, int cx, int cy, uint flags);
+
     private static void Set(ResourceDictionary r, string key, string hex)
     {
         var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));

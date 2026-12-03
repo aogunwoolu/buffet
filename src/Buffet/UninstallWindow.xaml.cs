@@ -20,6 +20,7 @@ public partial class UninstallWindow : Window
     {
         _hub = hub;
         InitializeComponent();
+        Palette.MatchTitleBar(this);
 
         var installed = hub.Apps.Where(a => a.Installed).Select(a => a.Name).ToList();
         var list = installed.Count switch

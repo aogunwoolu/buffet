@@ -18,6 +18,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Palette.MatchTitleBar(this);
 
         var s = _app.Settings;
         CheckSwitch.IsChecked = s.CheckForUpdates;

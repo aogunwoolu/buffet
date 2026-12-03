@@ -8,8 +8,19 @@
 
     <Window.Resources>
         <!-- A row in the app list. Rows are split by a hairline; the selected one is filled with Paper and marked at the left. -->
+        <!-- Keyboard focus on a row: an ink ring just inside it. WPF shows this only when focus came from the keyboard. -->
+        <Style x:Key="RowFocus" TargetType="Control">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Margin="2" CornerRadius="4" BorderThickness="2" BorderBrush="{DynamicResource Ink}" SnapsToDevicePixels="True" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="AppRow" TargetType="ListBoxItem">
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource RowFocus}" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -18,7 +29,6 @@
                             <Grid x:Name="Bg" Background="Transparent">
                                 <Rectangle x:Name="Mark" Width="2" HorizontalAlignment="Left" Fill="{DynamicResource Selected}" Visibility="Collapsed" />
                                 <ContentPresenter />
-                                <Border x:Name="Focus" BorderBrush="{DynamicResource Ink}" BorderThickness="2" Visibility="Collapsed" />
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -31,9 +41,6 @@
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="Bg" Property="Background" Value="{DynamicResource Paper}" />
                                 <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Focus" Property="Visibility" Value="Visible" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

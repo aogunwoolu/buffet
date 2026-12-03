@@ -11,9 +11,15 @@ namespace Buffet;
 
 public partial class App : Application
 {
-    private const string InstanceMutexName = @"Local\Buffet.SingleInstance";
-    private const string ShowEventName = @"Local\Buffet.Show";
-    private const string QuitEventName = @"Local\Buffet.Quit";
+#if DEBUG
+    // Development aid: BUFFET_INSTANCE=<name> runs a second copy beside your normal one, for screenshots.
+    private static readonly string Instance = Environment.GetEnvironmentVariable("BUFFET_INSTANCE") is { Length: > 0 } i ? "." + i : "";
+#else
+    private const string Instance = "";
+#endif
+    private static readonly string InstanceMutexName = @"Local\Buffet.SingleInstance" + Instance;
+    private static readonly string ShowEventName = @"Local\Buffet.Show" + Instance;
+    private static readonly string QuitEventName = @"Local\Buffet.Quit" + Instance;
 
     private Mutex? _instanceMutex;
     private bool _ownsMutex;

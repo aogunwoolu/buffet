@@ -1,35 +1,52 @@
-<img src="docs/icon.png" width="72" alt="Buffet icon: a white serving cloche on a black tile">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.png">
+  <img src="docs/readme/banner-light.png" alt="Buffet. One place for small Windows apps that each bring over something a Mac does well. Beside the name, Buffet's window with Chowder selected.">
+</picture>
 
-# Buffet
+Buffet installs and updates a set of small Windows apps, each one bringing over something a Mac does well. Pick the ones you want and Buffet keeps them up to date from the tray. Each app is named after a dish, and a buffet is where they're all laid out so you can take what you like.
 
-Installs and updates a set of small Windows apps that each bring over something a Mac does well. Pick the ones you want, and Buffet keeps them up to date from the tray.
+**[Download for Windows](https://github.com/aogunwoolu/buffet/releases/latest)** &emsp; [The apps](#the-apps) &emsp; [Using it](#using-it) &emsp; [Updates](#updates) &emsp; [Adding an app](#adding-an-app)
 
-<img src="docs/screenshot.png" width="760" alt="Buffet's window: the apps listed on the left, Chowder's details and screenshot on a dotted canvas on the right">
+<br>
 
 ## The apps
 
-Each app is named after a dish, and a buffet is where they're laid out together so you can take what you like.
-
-| | Does | From the Mac | The name |
+| | | From the Mac | The name |
 |---|---|---|---|
-| [**Toastie**](https://github.com/aogunwoolu/toastie) | Screenshots and screen recording | Cmd+Shift+3, 4 and 5, the thumbnail in the corner, and Markup. Toastie uses **Ctrl+Shift** with the same numbers. | A toastie is a cheese toastie, and you say cheese for a photo. |
-| [**Brisket**](https://github.com/aogunwoolu/brisket) | Clipboard history on a shelf | The clipboard shelves Mac people install. Press **Ctrl+Shift+V**. | Brisket is served in slices. The shelf lays out what you've copied the same way, and the icon is three slices fanned out. |
-| [**Chowder**](https://github.com/aogunwoolu/chowder) | Clamshell mode for laptops | A MacBook's clamshell mode: close the lid at your desk and keep working on the monitor. | Clamshell mode, clam chowder. |
+| <img src="https://raw.githubusercontent.com/aogunwoolu/toastie/main/docs/icon.png" width="44" alt=""> | **[Toastie](https://github.com/aogunwoolu/toastie)**<br>Screenshots and screen recording | <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>3</kbd>, <kbd>4</kbd> and <kbd>5</kbd>, the thumbnail that waits in the corner, and Markup. Toastie uses <kbd>Ctrl</kbd> <kbd>Shift</kbd> with the same numbers. | A toastie is a cheese toastie, and you say cheese for a photo. |
+| <img src="https://raw.githubusercontent.com/aogunwoolu/brisket/main/docs/icon.png" width="44" alt=""> | **[Brisket](https://github.com/aogunwoolu/brisket)**<br>Clipboard history on a shelf | The clipboard shelves Mac people install: everything you've copied, laid out as cards. Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd>. | Brisket is served in slices. The shelf lays out what you've copied the same way, and the icon is three slices fanned out. |
+| <img src="https://raw.githubusercontent.com/aogunwoolu/chowder/main/docs/icon.png" width="44" alt=""> | **[Chowder](https://github.com/aogunwoolu/chowder)**<br>Clamshell mode for laptops | A MacBook's clamshell mode: close the lid at your desk and keep working on the monitor. Unplug, and it sleeps. | Clamshell mode, clam chowder. |
 
 The cloche on Buffet's icon is the lid that keeps a dish warm until it's served.
 
 ## Using it
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/browse-dark.gif">
+  <img src="docs/readme/browse-light.gif" alt="Clicking through the apps in Buffet's window: Toastie, then Brisket with a picture of its shelf, then Chowder with a picture of its window.">
+</picture>
+<sub>Each app's page says what it brings over from the Mac and where its name comes from.</sub>
 
 Buffet opens on the list of apps. Click one to read about it, then **Install**. It downloads the newest release from GitHub, puts it in `%LOCALAPPDATA%\Programs\<App>`, adds it to the Start menu and starts it.
 
 - **Open** starts the app, or brings up its window if it's already running.
 - **Release notes** opens the release on GitHub.
 - **Remove** closes the app and deletes it. Its settings and data stay on the PC, so installing it again picks up where you left off.
-- Apps Buffet installs also appear in **Settings > Apps > Installed apps**, and can be uninstalled from there. That works even after Buffet itself is gone.
-- Already have an app somewhere else? Click **Find App.exe** under the Install button and Buffet will update that copy where it is. Copies that are running or set to start with Windows are found on their own.
+- Apps Buffet installs also appear in **Settings > Apps > Installed apps** and can be uninstalled from there, even after Buffet itself is gone.
+- Already have an app somewhere else? Click **Find App.exe** under the Install button and Buffet updates that copy where it is. Copies that are running or start with Windows are found on their own.
 
-Buffet lives in the tray. Click the cloche for a menu with each app, its state and **Check for updates**. A dot on the cloche means updates are waiting.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/flyout-dark.png">
+  <img src="docs/readme/flyout-light.png" width="360" align="right" alt="Buffet's tray menu: a line saying all three apps are installed, a row for each app with its state, then Check for updates, Open Buffet and Quit.">
+</picture>
 
+Buffet lives in the tray. Click the cloche for a menu with each app and whether it's running. Clicking an app opens it, or shows it in Buffet if it isn't installed yet.
+
+A dot on the cloche means updates are waiting.
+
+Closing Buffet's window keeps it in the tray. Quitting it leaves the apps running.
+
+<br clear="right">
 ## Updates
 
 Once a day Buffet asks GitHub for each app's latest release. With **Install updates automatically** on (the default), it installs them straight away:
@@ -91,14 +108,18 @@ dotnet build src/Buffet
 dotnet publish src/Buffet -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
 ```
 
-The icons are drawn by `tools/make-icons.ps1`. `tools/shot.ps1` starts a Debug build and saves a picture of its window.
+The icons are drawn by `tools/make-icons.ps1`. The pictures in this README are taken from a running Buffet by `tools/ReadmeShots`; see the top of its `Program.cs` for how to run it.
 
-Debug builds don't move themselves to `Programs` or touch the Run key or Installed apps (set `BUFFET_REGISTER=1` to let them write Installed apps entries), and they read a few environment variables for checking the UI: `BUFFET_PREVIEW_THEME` (`light` or `dark`), `BUFFET_PREVIEW_APP` (an app id, such as `chowder`) and `BUFFET_PREVIEW_FLYOUT=1` (opens the tray menu on launch).
+Debug builds don't move themselves to `Programs` or touch the Run key or Installed apps (set `BUFFET_REGISTER=1` to let them write Installed apps entries), and they read a few environment variables for checking the UI: `BUFFET_PREVIEW_THEME` (`light` or `dark`), `BUFFET_PREVIEW_APP` (an app id, such as `chowder`) and `BUFFET_PREVIEW_FLYOUT=1` (opens the tray menu on launch) and `BUFFET_INSTANCE` (any name: runs a second copy beside your own).
 
 ## Known limits
 
 - An app found running or starting with Windows, rather than installed by Buffet or pointed at with **Find**, is kept up to date but isn't added to Installed apps.
 - Settings stay in `%APPDATA%\Buffet` after Buffet is removed, like the apps' own settings.
+
+## The family
+
+Buffet is made the same way as the apps it installs, and shares their look: ink on paper, hairline borders, a dotted canvas and plain words.
 
 ## Licence
 
